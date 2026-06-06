@@ -1,0 +1,48 @@
+@model SmartFoodDelivery.Models.OrderCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h1>Create Order</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CustomerAddress" class="form-label"></label>
+        <input asp-for="CustomerAddress" class="form-control" />
+        <span asp-validation-for="CustomerAddress" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DriverId" class="form-label">Assign Driver (optional)</label>
+        <select asp-for="DriverId" class="form-select">
+            <option value="">No driver</option>
+            @foreach (var driver in Model.Drivers)
+            {
+                <option value="@driver.Id">@driver.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-4">
+        <h5>Menu Items</h5>
+        @foreach (var item in Model.MenuItems)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="@item.Id" name="SelectedMenuItemIds" id="item_@item.Id" />
+                <label class="form-check-label" for="item_@item.Id">
+                    @item.Name - @item.Price.ToString("C")
+                </label>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-primary">Create Order</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

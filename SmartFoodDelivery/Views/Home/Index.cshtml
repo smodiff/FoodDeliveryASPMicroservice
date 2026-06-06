@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h1>Smart Food Delivery Management</h1>
+        <p class="lead">
+            Manage menu items, create delivery orders, and assign drivers with a clean C# architecture.
+        </p>
+        <div class="alert alert-info">
+            This app demonstrates C# object-oriented design, async data access with SQLite, LINQ, exception handling, and UI-driven CRUD operations.
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Menu Management</h5>
+                <p class="card-text">Create, update, and delete menu items for the restaurant.</p>
+                <a class="btn btn-primary" asp-controller="MenuItems" asp-action="Index">Manage Menu</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Order Workflow</h5>
+                <p class="card-text">Create and track customer orders through different statuses.</p>
+                <a class="btn btn-primary" asp-controller="Orders" asp-action="Index">Manage Orders</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Driver Management</h5>
+                <p class="card-text">Track delivery drivers and assign orders efficiently.</p>
+                <a class="btn btn-primary" asp-controller="Drivers" asp-action="Index">Manage Drivers</a>
+            </div>
+        </div>
+    </div>
+</div>
